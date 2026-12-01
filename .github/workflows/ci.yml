@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: py${{ matrix.python }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          # Python 3.9 is end-of-life and has no build for ubuntu-latest (26.04)
+          - os: ubuntu-24.04
+            python: "3.9"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (offline)
+        run: python -m unittest discover -s tests -v
+
+  bash32:
+    # The Bash library must keep working on Bash 3.2 (the macOS system shell).
+    # Build GNU Bash 3.2.57 on Linux so this runs on fast, always-available runners.
+    name: bash 3.2.57 / ubuntu-24.04
+    # Pinned: Bash 3.2's 2006-era C needs GCC <= 13-era leniency; we test the shell, not the compiler.
+    runs-on: ubuntu-24.04
+    env:
+      BASH32_SHA256: 3fa9daf85ebf35068f090ce51283ddeeb3c75eb5bc70b1a4a7cb05868bfe06a4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Restore Bash 3.2.57 build
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/bash32
+          key: bash-3.2.57-${{ runner.os }}-${{ runner.arch }}-v1
+      - name: Build Bash 3.2.57
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bison
+          # ftp.gnu.org is often unreachable from CI; try GNU mirrors first. The sha256 pins the file.
+          for url in https://ftpmirror.gnu.org/bash/bash-3.2.57.tar.gz \
+                     https://mirrors.kernel.org/gnu/bash/bash-3.2.57.tar.gz \
+                     https://mirrors.ocf.berkeley.edu/gnu/bash/bash-3.2.57.tar.gz \
+                     https://ftp.gnu.org/gnu/bash/bash-3.2.57.tar.gz; do
+            curl -sSfL --retry 3 --retry-all-errors --connect-timeout 20 "$url" -o /tmp/bash.tgz && break
+          done
+          echo "${BASH32_SHA256}  /tmp/bash.tgz" | sha256sum -c -
+          tar -xzf /tmp/bash.tgz -C /tmp
+          cd /tmp/bash-3.2.57
+          # The shipped parser (y.tab.c) is stale against patched parse.y: regenerate it with bison.
+          rm -f y.tab.c y.tab.h
+          # Put the C dialect in CC itself so bash's build-time helpers (mkbuiltins etc.) get it too.
+          CC="gcc -std=gnu89" \
+          CFLAGS="-O1 -Wno-implicit-function-declaration -Wno-int-conversion -Wno-incompatible-pointer-types" \
+            ./configure --without-bash-malloc --disable-nls --prefix="$HOME/bash32" >/dev/null
+          make -j"$(nproc)" YACC="bison -y" >/dev/null
+          make install >/dev/null
+      - run: ~/bash32/bin/bash --version | head -1
+      - name: Shell tests under Bash 3.2.57 and the system Bash
+        run: |
+          TAILSCALEKIT_TEST_BASHES="$HOME/bash32/bin/bash:/bin/bash" \
+            python -m unittest tests.test_bash tests.test_install -v
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build wheel and sdist
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: Install wheel and smoke-test the CLI
+        run: |
+          python -m venv /tmp/smoke
+          /tmp/smoke/bin/pip install dist/*.whl
+          /tmp/smoke/bin/tailscalekit version
+          test -f "$(/tmp/smoke/bin/tailscalekit bash-lib)"

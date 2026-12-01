@@ -1,0 +1,20 @@
+{
+  "tagOwners": {
+    "tag:llm-starter": [
+      "autogroup:admin"
+    ]
+  },
+  "grants": [
+    {
+      "src": [
+        "autogroup:member"
+      ],
+      "dst": [
+        "tag:llm-starter"
+      ],
+      "ip": [
+        "tcp:11434"
+      ]
+    }
+  ]
+}

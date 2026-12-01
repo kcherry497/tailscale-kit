@@ -1,0 +1,19 @@
+{
+  "id": "kExample0001CNTRL",
+  "key": "tskey-auth-kExample0001CNTRL-FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE",
+  "keyType": "auth",
+  "expirySeconds": 900,
+  "created": "2026-12-01T20:00:00Z",
+  "expires": "2026-12-01T20:15:00Z",
+  "capabilities": {
+    "devices": {
+      "create": {
+        "reusable": false,
+        "ephemeral": true,
+        "preauthorized": true
+      }
+    }
+  },
+  "description": "tailscalekit",
+  "userId": "uExample0001CNTRL"
+}

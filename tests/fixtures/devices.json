@@ -1,0 +1,114 @@
+{
+  "devices": [
+    {
+      "addresses": [
+        "100.64.0.1",
+        "fd7a:115c:a1e0::1"
+      ],
+      "id": "1000000000000001",
+      "nodeId": "nExample0001CNTRL",
+      "user": "user@example.com",
+      "name": "laptop.tail0000.ts.net",
+      "hostname": "laptop",
+      "clientVersion": "1.104.7",
+      "updateAvailable": false,
+      "os": "linux",
+      "created": "2026-01-01T00:00:00Z",
+      "connectedToControl": true,
+      "lastSeen": "2026-12-01T20:00:00Z",
+      "expires": "2027-05-30T20:00:00Z",
+      "keyExpiryDisabled": false,
+      "authorized": true,
+      "isExternal": false,
+      "machineKey": "mkey:0000000000000000000000000000000000000000000000000000000000000001",
+      "nodeKey": "nodekey:1111111111111111111111111111111111111111111111111111111111110001",
+      "tailnetLockKey": "nlpub:2222222222222222222222222222222222222222222222222222222222220001",
+      "blocksIncomingConnections": false,
+      "tailnetLockError": ""
+    },
+    {
+      "addresses": [
+        "100.64.0.2",
+        "fd7a:115c:a1e0::2"
+      ],
+      "id": "1000000000000002",
+      "nodeId": "nExample0002CNTRL",
+      "user": "user@example.com",
+      "name": "llm-examplepod0001.tail0000.ts.net",
+      "hostname": "llm-examplepod0001",
+      "clientVersion": "1.104.7",
+      "updateAvailable": false,
+      "os": "linux",
+      "created": "2026-12-01T20:10:00Z",
+      "connectedToControl": true,
+      "lastSeen": "2026-12-01T20:00:00Z",
+      "expires": "2027-05-30T20:00:00Z",
+      "keyExpiryDisabled": true,
+      "authorized": true,
+      "isExternal": false,
+      "machineKey": "mkey:0000000000000000000000000000000000000000000000000000000000000002",
+      "nodeKey": "nodekey:1111111111111111111111111111111111111111111111111111111111110002",
+      "tailnetLockKey": "nlpub:2222222222222222222222222222222222222222222222222222222222220002",
+      "blocksIncomingConnections": false,
+      "tailnetLockError": "",
+      "tags": [
+        "tag:llm-starter"
+      ]
+    },
+    {
+      "addresses": [
+        "100.64.0.3",
+        "fd7a:115c:a1e0::3"
+      ],
+      "id": "1000000000000003",
+      "nodeId": "nExample0003CNTRL",
+      "user": "user@example.com",
+      "name": "llm-examplepod0001-1.tail0000.ts.net",
+      "hostname": "llm-examplepod0001-1",
+      "clientVersion": "1.104.7",
+      "updateAvailable": false,
+      "os": "linux",
+      "created": "2026-12-01T19:00:00Z",
+      "connectedToControl": false,
+      "lastSeen": "2026-12-01T20:00:00Z",
+      "expires": "2027-05-30T20:00:00Z",
+      "keyExpiryDisabled": true,
+      "authorized": true,
+      "isExternal": false,
+      "machineKey": "mkey:0000000000000000000000000000000000000000000000000000000000000003",
+      "nodeKey": "nodekey:1111111111111111111111111111111111111111111111111111111111110003",
+      "tailnetLockKey": "nlpub:2222222222222222222222222222222222222222222222222222222222220003",
+      "blocksIncomingConnections": false,
+      "tailnetLockError": "",
+      "tags": [
+        "tag:llm-starter"
+      ]
+    },
+    {
+      "addresses": [
+        "100.64.0.4",
+        "fd7a:115c:a1e0::4"
+      ],
+      "id": "1000000000000004",
+      "nodeId": "nExample0004CNTRL",
+      "user": "user@example.com",
+      "name": "nas.tail0000.ts.net",
+      "hostname": "nas",
+      "clientVersion": "1.104.7",
+      "updateAvailable": false,
+      "os": "linux",
+      "created": "2025-06-01T00:00:00Z",
+      "connectedToControl": false,
+      "lastSeen": "2026-12-01T20:00:00Z",
+      "expires": "2027-05-30T20:00:00Z",
+      "keyExpiryDisabled": false,
+      "authorized": true,
+      "isExternal": false,
+      "machineKey": "mkey:0000000000000000000000000000000000000000000000000000000000000004",
+      "nodeKey": "nodekey:1111111111111111111111111111111111111111111111111111111111110004",
+      "tailnetLockKey": "nlpub:2222222222222222222222222222222222222222222222222222222222220004",
+      "blocksIncomingConnections": false,
+      "tailnetLockError": ""
+    }
+  ]
+}
