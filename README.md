@@ -17,11 +17,11 @@ A small, dependency-free toolkit for putting machines you don't fully trust (GPU
 ## Install
 
 ```bash
-pipx install "git+https://github.com/kcherry497/tailscale-kit.git"      # CLI
-python3 -m pip install "git+https://github.com/kcherry497/tailscale-kit.git"   # library, inside a venv
+pipx install tailscalekit             # CLI
+python3 -m pip install tailscalekit   # library, inside a venv
 ```
 
-Or clone it and run `./install.sh python3`, which links the clone into an interpreter so `git pull` updates every user on the host.
+For development, clone it and run `./install.sh python3`, which links the clone into an interpreter so `git pull` updates every user on the host. That link carries no package metadata, so a package that declares `tailscalekit` as a dependency should use the pip install above.
 
 ## Credentials
 

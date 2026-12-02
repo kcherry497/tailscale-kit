@@ -53,13 +53,17 @@ up_args=(--hostname="$HOSTNAME_WANTED" --accept-dns=false)
 backend=$(tailscale --socket="$SOCKET" status --json 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("BackendState",""))' 2>/dev/null || true)
 if [ "$backend" != "Running" ]; then
     if [ -n "$KEY" ]; then
-        # Hand the key over in a 0600 file, not argv (argv is world-readable via /proc).
-        keyfile=$(umask 077; mktemp)
+        # Hand the key over in a 0600 file, not argv (argv is world-readable via /proc). Prefer
+        # RAM-backed /dev/shm, and remove the file even if we are interrupted.
+        keyfile=$(umask 077; mktemp -p /dev/shm 2>/dev/null || mktemp)
+        trap 'rm -f "$keyfile"' EXIT
+        trap 'rm -f "$keyfile"; exit 1' INT TERM HUP
         printf '%s' "$KEY" > "$keyfile"
         KEY=""
         joined=0
         timeout 60 tailscale --socket="$SOCKET" up "${up_args[@]}" --auth-key="file:$keyfile" >/dev/null 2>&1 && joined=1
         rm -f "$keyfile"
+        trap - EXIT INT TERM HUP
         [ "$joined" = 1 ] || { log "TAILNET_JOIN_FAILED"; exit 1; }
     else
         timeout 30 tailscale --socket="$SOCKET" up "${up_args[@]}" >/dev/null 2>&1 \
